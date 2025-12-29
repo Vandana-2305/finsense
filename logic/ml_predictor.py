@@ -1,59 +1,26 @@
 import joblib
 import pandas as pd
 
-from utils.encoders import encode_user_profile
-
 
 class MLPredictor:
-    """
-    Wrapper around the trained ML eligibility model.
-    Used ONLY to refine borderline eligibility cases.
-    """
+    def __init__(self):
+        self.education_model = joblib.load("model/education_model.pkl")
+        self.home_model = joblib.load("model/home_model.pkl")
+        self.personal_model = joblib.load("model/personal_model.pkl")
 
-    def __init__(self, model_path: str = "model/eligibility_model.pkl"):
-        try:
-            self.model = joblib.load(model_path)
-            self.model_loaded = True
-        except Exception:
-            self.model = None
-            self.model_loaded = False
-
-    def is_available(self) -> bool:
-        """Check if ML model is available"""
-        return self.model_loaded
-
-    def predict_probability(self, user_profile: dict) -> float:
+    def predict(self, loan_type: str, user_profile: dict):
         """
-        Returns probability of eligibility (0.0 – 1.0)
+        Predict eligibility probability based on loan type
         """
-        if not self.model_loaded:
-            return 0.0
+        df = pd.DataFrame([user_profile])
 
-        encoded = encode_user_profile(user_profile)
-        df = pd.DataFrame([encoded])
-
-        # Predict probability for class 'Eligible' (1)
-        prob = self.model.predict_proba(df)[0][1]
-        return float(prob)
-
-    def final_decision(
-        self,
-        rule_decision: str,
-        user_profile: dict,
-        threshold: float = 0.6
-    ) -> str:
-        """
-        Combine rule-based decision with ML probability.
-        """
-
-        # Rules always win
-        if rule_decision in ["Eligible", "Not Eligible"]:
-            return rule_decision
-
-        # Borderline → ML decides
-        prob = self.predict_probability(user_profile)
-
-        if prob >= threshold:
-            return "Eligible"
+        if loan_type == "Education":
+            prob = self.education_model.predict_proba(df)[0][1]
+        elif loan_type == "Home":
+            prob = self.home_model.predict_proba(df)[0][1]
+        elif loan_type == "Personal":
+            prob = self.personal_model.predict_proba(df)[0][1]
         else:
-            return "Not Eligible"
+            raise ValueError("Invalid loan type")
+
+        return float(prob)

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Final Result | LoanLens</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Final Loan Analysis</h1>
+    <p>Here’s your personalised financial decision summary</p>
+
+    <!-- Risk Level -->
+    <div class="risk {{ risk|lower }}">
+        {{ risk }} Risk Profile
+    </div>
+
+    <!-- Financial Snapshot -->
+    <ul>
+        <li>💰 Monthly Income: ₹{{ income }}</li>
+        <li>💸 Monthly Expenses: ₹{{ expenses }}</li>
+        <li>📊 Credit Score: {{ credit_score }}</li>
+    </ul>
+
+    <!-- Loan Comparison -->
+    {% if has_existing == "Yes" %}
+    <ul>
+        <li>📉 Existing Loan Interest (Approx): ₹{{ existing_interest }}</li>
+        <li>📈 New Loan Interest (Approx): ₹{{ new_interest }}</li>
+
+        {% if savings_percent > 0 %}
+            <li>✅ Switching loans may save you around {{ savings_percent }}%</li>
+        {% else %}
+            <li>⚠ New loan may increase your interest burden</li>
+        {% endif %}
+    </ul>
+    {% else %}
+    <ul>
+        <li>📈 Estimated Interest on New Loan: ₹{{ new_interest }}</li>
+        <li>✅ No existing loan obligations detected</li>
+    </ul>
+    {% endif %}
+
+    <!-- Final Recommendation -->
+    <ul>
+        {% if risk == "Low" %}
+            <li>✅ You are financially stable for this loan</li>
+            <li>👍 Loan approval is advisable with standard tenure</li>
+        {% elif risk == "Medium" %}
+            <li>⚠ Loan is possible but with caution</li>
+            <li>📌 Consider reducing loan amount or increasing tenure</li>
+        {% else %}
+            <li>❌ High financial risk detected</li>
+            <li>🚫 Loan is not advisable at this stage</li>
+        {% endif %}
+    </ul>
+
+    <!-- Improvement Tips -->
+    <ul>
+        <li>💡 Reduce monthly expenses where possible</li>
+        <li>💡 Maintain a credit score above 700</li>
+        <li>💡 Avoid multiple concurrent loans</li>
+        <li>💡 Prefer longer tenure to reduce EMI burden</li>
+    </ul>
+
+    <a href="/">Start New Analysis</a>
+</div>
+
+</body>
+</html>
