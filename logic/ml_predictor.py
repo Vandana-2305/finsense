@@ -1,7 +1,6 @@
 import joblib
 import pandas as pd
 
-
 class MLPredictor:
     def __init__(self):
         self.education_model = joblib.load("model/education_model.pkl")

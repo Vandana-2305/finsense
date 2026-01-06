@@ -2,72 +2,51 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Personal Details | LoanLens</title>
+    <title>LoanLens | Personal Details</title>
+
+    <!-- Main CSS -->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
 </head>
 <body>
 
     <div class="container">
-        <h1>Personal & Financial Details</h1>
-        <p>Tell us a bit about your financial profile</p>
+        <h2>Personal Details</h2>
+        <p>
+            Tell us a little about yourself.<br>
+            This helps us personalise your loan analysis.
+        </p>
 
-        <form action="/existing-loan" method="post">
+        <form action="{{ url_for('personal_details') }}" method="post">
 
-            <input 
-                type="number" 
-                name="age" 
-                placeholder="Age" 
+            <input
+                type="number"
+                name="age"
+                placeholder="Age"
                 min="18"
                 required
             >
 
-            <input 
-                type="number" 
-                name="monthly_income" 
-                placeholder="Monthly Income (₹)" 
+            <input
+                type="number"
+                name="monthly_income"
+                placeholder="Monthly Income (₹)"
+                min="0"
                 required
             >
 
-            <input 
-                type="number" 
-                name="monthly_expenses" 
-                placeholder="Monthly Expenses (₹)" 
-                required
-            >
-
-            <select name="employment_type" required>
-                <option value="" disabled selected>Employment Type</option>
-                <option value="Student">Student</option>
-                <option value="Salaried">Salaried</option>
-                <option value="Self-Employed">Self-Employed</option>
-            </select>
-
-            <input 
-                type="number" 
-                name="credit_score" 
+            <input
+                type="number"
+                name="credit_score"
                 placeholder="Credit Score"
                 min="300"
                 max="900"
                 required
             >
 
-            <input 
-                type="number" 
-                name="loan_amount" 
-                placeholder="Loan Amount Required (₹)"
-                required
-            >
-
-            <input 
-                type="number" 
-                name="loan_tenure" 
-                placeholder="Loan Tenure (Years)"
-                min="1"
-                required
-            >
-
             <button type="submit">Continue</button>
         </form>
+
+        <a href="{{ url_for('home') }}">← Back to Home</a>
     </div>
 
 </body>
